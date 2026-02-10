@@ -1,0 +1,138 @@
+/* Reset and force full height */
+html, body, #root, #app {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: Inter, sans-serif;
+  background: #f8fafc;
+  color: #1e293b;
+  display: flex;           /* ensures root fills screen */
+  flex-direction: column;
+}
+
+/* Main page wrapper */
+.page {
+  flex: 1;                 /* take all remaining space */
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;        /* ensure full screen coverage */
+  width: 100%;
+  background: #f8fafc;
+}
+
+/* Card */
+.card {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  padding: 1rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+.card-title {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+/* Table */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.table th, .table td {
+  border-top: 1px solid #e2e8f0;
+  padding: 0.5rem;
+  text-align: left;
+}
+
+/* Fields & Inputs */
+.field {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.85rem;
+}
+.input {
+  border: 1px solid #cbd5e1;
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+}
+.input:focus {
+  outline: none;
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 2px #c7d2fe;
+}
+
+/* Buttons */
+.btn-primary {
+  background: #4f46e5;
+  color: white;
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+}
+.btn-primary:hover {
+  background: #4338ca;
+}
+.btn-outline {
+  background: white;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+}
+.btn-danger {
+  background: #dc2626;
+  color: white;
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+}
+.icon-btn {
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  padding: 0.25rem;
+  background: white;
+  cursor: pointer;
+}
+
+/* Pills */
+.pill {
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+/* Toggle */
+.toggle-btn {
+  border: 1px solid #cbd5e1;
+  border-radius: 0.25rem;
+  margin-right: 0.25rem;
+  background: white;
+}
+
+/* Filters */
+.filters {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+/* Lists */
+.audit-list {
+  font-size: 0.8rem;
+  color: #475569;
+}
+.expanded-row {
+  background: #f1f5f9;
+}
+
+/* Actions row */
+.action-btns {
+  display: flex;
+  gap: 0.25rem;
+}

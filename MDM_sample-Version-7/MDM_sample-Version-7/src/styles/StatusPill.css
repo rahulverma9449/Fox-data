@@ -1,0 +1,48 @@
+.status-pill-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+/* 🔹 Base pill */
+.pill {
+  font-size: 0.75rem; /* text-xs */
+  font-weight: 500;
+  padding: 0.25rem 0.6rem;
+  border-radius: 9999px; /* full */
+  border: 1px solid transparent;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* 🔹 Status Variants */
+.pill-error {
+  background: #fee2e2; /* Red-100 */
+  color: #b91c1c;      /* Red-700 */
+  border-color: #fecaca; /* Red-200 */
+}
+
+.pill-fixed {
+  background: #dcfce7; /* Green-100 */
+  color: #15803d;      /* Green-700 */
+  border-color: #bbf7d0; /* Green-200 */
+}
+
+.pill-unfixable {
+  background: #fef9c3; /* Yellow-100 */
+  color: #a16207;      /* Yellow-700 */
+  border-color: #fde68a; /* Yellow-200 */
+}
+
+.pill-ready {
+  background: #e0e7ff; /* Indigo-100 */
+  color: #3730a3;      /* Indigo-700 */
+  border-color: #c7d2fe; /* Indigo-200 */
+}
+
+/* 🔹 Error Codes */
+.pill-code {
+  background: #f1f5f9; /* Slate-100 */
+  color: #334155;      /* Slate-700 */
+  border-color: #e2e8f0; /* Slate-200 */
+}

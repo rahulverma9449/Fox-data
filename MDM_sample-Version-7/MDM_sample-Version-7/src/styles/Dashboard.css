@@ -1,0 +1,795 @@
+/* === Layout Shell === */
+.app-shell {
+  display: flex;
+  height: 100vh;
+  font-family: "Inter", system-ui, sans-serif;
+  background: #f9fafb;
+  color: #1f2937;
+  overflow: hidden; /* prevent horizontal scroll */
+}
+
+/* === Sidebar === */
+.sidebar {
+  width: 220px;
+  background: #1f2937;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  transition: width 0.3s ease;
+}
+.sidebar.collapsed {
+  width: 60px;
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-bottom: 1px solid #374151;
+}
+
+.vw-logo {
+  width: 40px;              
+  height: 40px;             
+  border-radius: 50%;       
+  object-fit: contain;      
+  background: transparent;  
+  display: inline-block;
+  margin-right: 10px;       
+}
+
+/* === Sidebar Navigation === */
+.sidebar-nav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.5rem;
+}
+.sidebar-btn {
+  display: block;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  text-align: left;
+  background: transparent;
+  border: none;
+  font-size: 0.9rem;
+  cursor: pointer;
+  color: #d1d5db;
+  transition: all 0.2s;
+}
+.sidebar-btn:hover {
+  background: #374151;
+  color: #fff;
+}
+.sidebar-btn.active {
+  background: #374151;
+  font-weight: bold;
+  color: #fff;
+}
+.sidebar-btn.logout-btn {
+  position: relative;
+  margin-top: 0.25rem;
+  padding-left: 1rem;
+  display: flex;
+  align-items: center;
+}
+
+/* === Profile Icon below Reports === */
+.sidebar-profile {
+  position: relative;
+  margin-top: 0.25rem;
+  padding-left: 1rem;
+  display: flex;
+  align-items: center;
+}
+
+.profile-icon-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #4f46e5;
+  color: white;
+  font-weight: bold;
+  font-size: 13px;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.profile-icon-btn:hover {
+  background: #3730a3;
+  transform: scale(1.05);
+}
+
+/* === Dropdown below Profile Icon === */
+.profile-dropdown {
+  position: absolute;
+  top: 36px;
+  left: 0;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  min-width: 120px;
+  z-index: 50;
+}
+.profile-dropdown .dropdown-item {
+  padding: 8px 12px;
+  font-size: 14px;
+  color: #374151;
+  background: white;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.profile-dropdown .dropdown-item:hover {
+  background: #f3f4f6;
+}
+.profile-dropdown .logout-item {
+  color: #ef4444;
+}
+.profile-dropdown .logout-item:hover {
+  background: #fee2e2;
+}
+
+/* === Main Section === */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* === Content === */
+.content {
+  flex: 1;
+  padding: 0rem;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #f3f4f6;
+}
+.content-card {
+  background: white;
+  padding: 0rem;
+  border-radius: 0.75rem;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  height: auto;
+  min-height: 100%;
+}
+.content-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: -0.5rem;
+  margin-top: 1.45rem;  
+}
+
+.filter-label{
+  font-size: 13px;
+}
+
+.app-title {
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1.1;
+  white-space: nowrap;   
+}
+ 
+.dataset-table {
+  width: 80%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  font-size: 0.95rem;
+}
+.dataset-table th,
+.dataset-table td {
+  border: 1px solid #e5e7eb;
+  padding: 0.3rem 1rem;
+  font-size: 12px;
+  text-align: left;
+}
+.dataset-table th {
+  background: #f3f4f6;
+  font-weight: 600;
+  position: relative;       /* allow absolute icon positioning */
+  cursor: pointer;
+  white-space: nowrap;
+  padding-right: 22px;      /* space for sort icon */
+}
+/* === Slim Checkbox Column === */
+.dataset-table th:first-child,
+.dataset-table td:first-child {
+  width: 40px !important;         /* reduced width */
+  min-width: 40px !important;
+  max-width: 45px;
+  text-align: center;
+  padding: 0.25rem !important;
+  vertical-align: middle;
+}
+
+/* Checkbox appearance */
+.dataset-table input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: #0057b8; /* VW Blue */
+  margin: 0;
+  transform: scale(1.1);
+}
+
+
+
+/* === Sort Icons === */
+.sort-icon {
+  width: 20px;
+  height: 20px;
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #2b2f37;
+}
+.sort-icon.muted {
+  opacity: 0.4;
+}
+
+/* === View Button === */
+.view-btn {
+  background: #3b82f6;
+  color: white;
+  border: none;
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: background 0.2s ease;
+}
+.view-btn:hover {
+  background: #2563eb;
+}
+
+/* === Category Dropdown === */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  position: relative;
+  margin: 1rem 0;
+}
+.dropdown-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  background: #f3f4f6;
+  border: 2px solid #d1d5db;
+  border-radius: 8px;
+   font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 200px;
+}
+.dropdown-trigger:hover {
+  background: #e5e7eb;
+  border-color: #9ca3af;
+}
+.dropdown-icon {
+  width: 16px;
+  height: 16px;
+  color: #374151;
+}
+
+/* Dropdown box */
+.category-dropdown {
+  position: absolute;
+  top: 60%;
+  left: 120px;
+  margin-top: 0.4rem;
+  background: #fff;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  min-width: 200px;
+  z-index: 30;
+  animation: fadeIn 0.2s ease;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.category-list {
+  list-style: none;
+  margin: 0;
+  padding: 0.25rem 0;
+}
+.category-dropdown .dropdown-item {
+  display: block;
+  width: 100%;
+  padding: 0.6rem 1rem;
+  text-align: left;
+   font-size: 12px;
+  color: #374151;
+  cursor: pointer;
+  background: white;
+  border: none;
+  transition: background 0.2s ease;
+}
+.category-dropdown .dropdown-item:hover {
+  background: #f3f4f6;
+}
+.category-dropdown .dropdown-item.active {
+  background: #2563eb;
+  color: white;
+}
+
+/* === Responsive Design === */
+@media (max-width: 1024px) {
+  .sidebar { width: 180px; }
+  .sidebar.collapsed { width: 50px; }
+}
+@media (max-width: 768px) {
+  .app-shell { flex-direction: column; }
+  .sidebar {
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 0.5rem;
+  }
+  .sidebar-nav {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+  .sidebar-btn {
+    flex: 1;
+    text-align: center;
+    font-size: 0.8rem;
+  }
+  .dataset-table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+  }
+}
+@media (max-width: 480px) {
+  .view-btn {
+    font-size: 0.75rem;
+    padding: 0.3rem 0.6rem;
+  }
+  .profile-icon-btn {
+    width: 26px;
+    height: 26px;
+    font-size: 0.75rem;
+  }
+}
+
+/* Prevent scrollbars globally */
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  height: 100%;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.csv-buttons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.csv-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.csv-btn.import {
+  background: #eef2ff;
+}
+
+.csv-btn.export {
+  background: #e0f2fe;
+}
+
+.csv-btn:hover {
+  background: #4f46e5;
+  color: white;
+  border-color: #4f46e5;
+}
+
+
+/* === Stable Header Icon Button === */
+.dataset-source-header {
+  position: relative;
+  text-align: left;
+  padding-right: 50px; /* enough space for the button */
+  vertical-align: middle;
+}
+
+.view-btn-header {
+  position: absolute;
+  right: 5px;
+  top:5%;
+  background: #3b82f6;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  width: 30px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  
+
+  line-height: 1; 
+  will-change: background;  
+}
+
+ 
+.view-btn-header.disabled {
+  background: #d1d5db;
+  color: #6b7280;
+  cursor: not-allowed;
+}
+
+.view-btn-header.enabled:hover {
+  background: #2563eb;
+}
+
+
+.view-btn-header:focus,
+.view-btn-header:active {
+ 
+  box-shadow: none;
+  outline: none;
+}
+
+ 
+.selected-row {
+  background: #e0f2fe !important;
+  transition: background 0.3s ease;
+}
+
+
+.dataset-table th:first-child,
+.dataset-table td.checkbox {
+  text-align: center;
+  width: 20px; /* consistent small width */
+  padding: 0rem;
+  margin-left: 1rem;
+}
+
+/* Checkbox Input */
+.dataset-table td.checkbox input[type="checkbox"],
+.dataset-table th input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: #0057b8; /* VW Blue */
+  transition: transform 0.2s ease;
+  transform: scale(1.05);
+}
+
+/* === Filter Bar Layout === */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 1rem 0;
+  gap: 1rem;
+}
+
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* === Buttons beside Dropdown === */
+.action-buttons {
+  display: flex;
+  gap: 0.7rem;
+}
+
+.action-btn {
+  background: #0057b8;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  padding: 0.45rem 1.1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.action-btn:hover {
+  transform: translateY(-1px);
+}
+
+/* Individual color themes */
+.action-btn.view {
+  background: #aaaaab;
+}
+.action-btn.view:hover {
+  background: #006cc4;
+}
+
+.action-btn.summary {
+  background: #858888;
+}
+.action-btn.summary:hover {
+  background: #007563;
+}
+
+.action-btn.bulk {
+  background: #5c2d91;
+}
+.action-btn.bulk:hover {
+  background: #4e2580;
+}
+.summary-split {
+  background: #ffffff;
+  border: 1px solid #dcdcdc;
+  border-radius: 10px;
+  padding: 20px;
+  margin-top: 15px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.summary-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.summary-block {
+  background: #f9f9fb;
+  border: 1px solid #ececec;
+  border-radius: 8px;
+  padding: 15px;
+  margin-bottom: 12px;
+}
+
+.summary-block h4 {
+  margin: 0 0 10px 0;
+  font-size: 1rem;
+  color: #222;
+}
+
+.summary-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.summary-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 6px 10px;
+  min-width: 200px;
+}
+
+.summary-field label {
+  font-weight: 600;
+  color: #333;
+  width: 70px;
+}
+
+.summary-field input {
+  width: 80px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 4px 6px;
+}
+
+
+
+/* === Header with Menu === */
+.main-header {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  padding: 10px 16px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.menu-toggle-btn {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  margin-right: 10px;
+}
+
+.dashboard-title {
+  font-size: 1rem;
+  color: #172b4d;
+  font-weight: 600;
+}
+
+/* === Right Side Slide Panel (Dashboard visible) === */
+.summary-fixed-panel {
+  position: fixed;
+  top: 0;
+  right: -600px;
+  width: 550px;
+  height: 100vh;
+  background: transparent !important; /* remove the white card look */
+  box-shadow: none !important;        /* remove shadow box */
+  overflow-y: visible;                /* let inner card scroll naturally */
+  z-index: 999;
+  transition: right 0.35s ease-in-out;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding: 0; /* remove default inner padding */
+}
+
+/* When open */
+.summary-fixed-panel.open {
+  right: 0;
+}
+
+/* Inner summary box actual card look */
+.summary-fixed-panel .summary-pane-card {
+  width: 550px;
+  height: 100vh;
+  background: #fff;
+  border-top-left-radius: 10px;
+  border-bottom-left-radius: 10px;
+  box-shadow: -3px 0 10px rgba(0, 0, 0, 0.15);
+  overflow-y: auto;
+  animation: slideInRight 0.35s ease-in-out;
+}
+
+/* Smooth entry animation */
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0.5;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+
+
+.dataset-updated {
+  animation: flash-green 1.5s ease;
+}
+
+@keyframes flash-green {
+  0% {
+    background-color: #e6ffed;
+  }
+  100% {
+    background-color: white;
+  }
+}
+.disabled-btn {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.row-selected {
+  background-color: #e6f4ff;
+  font-weight: 600;
+}
+
+ 
+.enabled-btn-view {
+  background-color: #072aec !important; 
+  color: white !important;
+  border: none !important;
+  cursor: pointer;
+}
+
+.enabled-btn-summary {
+  background-color: #072aec !important;  
+  color: white !important;
+  border: none !important;
+  cursor: pointer;
+}
+
+.enabled-btn-view:hover {
+  background-color: #1804f2 !important;
+}
+
+.enabled-btn-summary:hover {
+  background-color: #2905f8 !important;
+}
+
+.disabled-btn {
+  background-color: #d3d3d3 !important;  
+  color: #555 !important;
+  cursor: not-allowed !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+.dataset-updated {
+  background-color: #d6f8d6 !important;
+  transition: background-color 1.5s ease-in-out;
+}
+/* === Progress Bar === */
+.progress-container {
+  position: relative;
+  height: 18px;
+  width: 160px;
+  background-color: #f1f3f4;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #d0d7de;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #004aad, #00b4d8);
+  transition: width 0.8s ease-in-out;
+}
+
+.progress-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #0b0b0b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dataset-updated {
+  background-color: #d6f8d6 !important;
+  transition: background-color 1.5s ease-in-out;
+}
+.confidential-tag2 {
+  position: absolute;
+  top: 5px;
+  left: 55%;
+  transform: translateX(-50%);
+  background: #f9f7f7;
+  border: 1px solid #a8a7a6;
+  color: #323231;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 6px;
+  white-space: nowrap;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.05em;
+}

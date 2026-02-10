@@ -1,0 +1,96 @@
+.card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 0rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  transition: box-shadow 0.2s, transform 0.1s;
+}
+
+.card-hover:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  transform: translateY(-2px);
+  cursor: pointer;
+}
+
+.card-header {
+  margin-bottom: 0.75rem;
+}
+
+.card-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #1f2937; /* Slate-800 */
+  margin: 0;
+}
+
+.card-subtitle {
+  font-size: 0.9rem;
+  color: #6b7280; /* Slate-500 */
+  margin: 0.25rem 0 0;
+}
+
+.card-body {
+  margin-bottom: 0.75rem;
+  font-size: 0.95rem;
+  color: #374151;
+}
+
+.card-footer {
+  padding-top: 0.5rem;
+  border-top: 1px solid #e5e7eb;
+  font-size: 0.85rem;
+  color: #4b5563;
+}
+
+
+
+/* === Profile Page Styling   === */
+.profile-container {
+  background: #f9fafb;  
+  color: #111827;
+  padding: 24px 24px 0 24px;
+  font-family: "Inter", sans-serif;
+}
+
+/* === Card Wrapper === */
+.profile-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  padding: 24px 28px;
+  width: calc(100% - 48px);
+  margin-left: 24px; 
+  max-width: 600px;
+}
+
+/* === Title === */
+.profile-title {
+  font-size: 1.25rem;  
+  font-weight: 700;
+  color: #111827;
+  margin-top: 0px;
+  margin-bottom: 1.25rem;
+
+  padding-bottom: 16px;
+}
+
+/* === Profile Information === */
+.profile-card p {
+  font-size: 0.95rem;
+  color: #374151;
+  margin: 10px 0;
+  line-height: 1.6;
+}
+
+.profile-card strong {
+  font-weight: 600;
+  color: #111827;
+}
+
+/* === Hover Elevation (Optional, same subtle effect as cards) === */
+.profile-card:hover {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  transition: box-shadow 0.3s ease;
+}

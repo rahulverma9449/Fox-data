@@ -1,0 +1,130 @@
+ 
+.reports {
+  width: 100%;
+  height: 100%;
+  background: #f9fafb;
+  border-radius: 0.75rem;
+  padding: 1.2rem 1.5rem 1.5rem 0rem;
+  font-family: "Inter", sans-serif;
+  color: #111;
+}
+
+ 
+.reports-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px; 
+  position: relative; 
+}
+
+.reports-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0;
+}
+
+.reports-select {
+  margin-left: auto;
+  min-width: 260px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #dfe1e6;
+  background: #fff;
+  font-family: inherit;
+}
+
+.reports-total-pill {
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid #dfe1e6;
+  background: #f7f9fc;
+  font-weight: 600;
+  white-space: nowrap;
+}
+ 
+.confidential-tag1{
+  position:absolute; left:50%; transform:translateX(-50%); top:6px;
+  font-size:12px; padding:2px 8px; letter-spacing:.2px; margin:0px 0;
+  border:1px solid #e5e7eb; border-radius:999px; background:#fbfcfe; color:#161717;
+}
+ 
+.reports-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  padding: 1.25rem 1.5rem;
+  min-height: 420px;
+}
+
+.reports-card-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0 0 4px 0;
+}
+
+.reports-card-subtitle {
+  margin: 0 0 10px 0;
+  color: #555;
+  font-size: 0.85rem;
+}
+
+.reports-chart-shell {
+  width: 100%;
+  height: 360px;
+}
+
+.reports-empty {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: #7f8c8d;
+}
+
+/* ===== error field pills ===== */
+.reports-error-fields {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.reports-error-pill {
+  background: #f3f4f6;
+  border: 1px solid #e5e7eb;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #1f2937;
+}
+
+/* ===== Legend / Recharts extra styling ===== */
+.recharts-tooltip-wrapper {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #1f2937;
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .reports-header {
+    flex-wrap: wrap;
+  }
+
+  .reports-select {
+    margin-left: 0;
+  }
+
+  .confidential-tag1 {
+    top: -18px;
+  }
+}
